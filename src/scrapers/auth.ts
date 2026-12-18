@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import crypto from 'crypto';
 
 const key: string = 'AIzaSyDtG1AU22ErnQD60AzBAcaknySiz9_CEq0';
@@ -115,6 +115,7 @@ interface AuthResult {
     ref?: string;
     uid?: string;
     baru?: boolean;
+    raw: string
     user?: unknown;
     why?: string;
 }
@@ -230,3 +231,5 @@ async function re(ref: string): Promise<ReResult> {
     };
   }
 }
+
+export { link, auth, re};
