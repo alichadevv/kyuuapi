@@ -75,25 +75,25 @@ export default async function sendlinkHandler(
 
         try {
             const r = await link(email);
-        } catch (error) {
-            console.error('[AUTH.LINK ERROR]', error);
-
-            return res.status(500).json({
-                creator: 'Kyuu',
-                success: false,
-                message: friendlyFirebaseError(r.why)
-                detail: r.why ?? 'Alasan error tidak tersedia.'
-            });
+            
+            if (!r || typeof r.ok !== 'boolean') {
+               console.error('[LINK INVALID RESULT]', r);
+               return res.status(500).json({
+                   creator: 'Kyuu',
+                   success: false,
+                   message: 'Fungsi autentikasi tidak mengembalikan hasil yang valid.'
+               });
+            }
         }
 
         if (!r.ok) {
            console.error('[FIREBASE LINK ERROR]', r.why);
            
            return res.status(400).json({
-               creator: 'Kyuu',
-               success: false,
-               message: friendlyFirebaseError(r.why),
-               detail: r.why ?? 'Alasan error tidak tersedia.'
+                creator: 'Kyuu',
+                success: false,
+                message: friendlyFirebaseError(r.why),
+                detail: r.why
            });
         }
 
