@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Short URL",
+    "endpoint": "/api/tools/shorturl",
+    "filename": "shorturl",
+    "method": "GET",
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "Original URL"
+      },
+      {
+        "name": "alias",
+        "required": false,
+        "description": "Custom Alias"
+      }
+    ]
+  },
+  {
+    "name": "Ping (JS ESM)",
+    "endpoint": "/api/tools/ping-js",
+    "filename": "ping-js",
+    "method": "GET",
+    "params": []
+  },
+  {
+    "name": "Rust System & Compute Engine",
+    "endpoint": "/api/tools/rust-system",
+    "filename": "rust-system",
+    "method": "GET",
+    "params": [
+      {
+        "name": "mode",
+        "required": false,
+        "description": "Mode kalkulasi: system, hash, primes, fibonacci (default: system)",
+        "options": ["system", "hash", "primes", "fibonacci"]
+      },
+      {
+        "name": "text",
+        "required": false,
+        "description": "Teks untuk FNV-1a, Murmur3, dan CRC32 hashing"
+      },
+      {
+        "name": "n",
+        "required": false,
+        "description": "Angka untuk primes count atau Fibonacci (default: 45)"
+      },
+      {
+        "name": "iterations",
+        "required": false,
+        "description": "Jumlah iterasi benchmark (default: 50000)"
+      }
+    ]
+  },
+  {
+    "name": "Data Sekolah Indonesia",
+    "endpoint": "/api/tools/sekolah",
+    "filename": "sekolah",
+    "method": "GET",
+    "params": [
+      {
+        "name": "nama",
+        "required": false,
+        "description": "Mencari sekolah berdasarkan nama (min. 3 karakter, cth: madani, bina insani)"
+      },
+      {
+        "name": "bentuk_pendidikan",
+        "required": false,
+        "description": "Filter jenjang pendidikan",
+        "options": ["SD", "SMP", "SMA", "SMK", "MA", "MTS", "TK", "PKBM"]
+      },
+      {
+        "name": "npsn",
+        "required": false,
+        "description": "Nomor Pokok Sekolah Nasional (cth: 69901175)"
+      },
+      {
+        "name": "akreditasi",
+        "required": false,
+        "description": "Nilai akreditasi",
+        "options": ["A", "B", "C"]
+      },
+      {
+        "name": "kode_wilayah",
+        "required": false,
+        "description": "Kode wilayah Kemendagri (cth: 3171 untuk Jakarta Pusat)"
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Jumlah maksimal data yang ditampilkan (default: 10, max: 100)"
+      }
+    ]
+  },
+  {
+    "name": "Base64 Converter",
+    "endpoint": "/api/tools/base64",
+    "filename": "base64",
+    "method": "GET",
+    "params": [
+      {
+        "name": "text",
+        "required": false,
+        "description": "Teks yang ingin di-encode atau di-decode"
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "description": "Pilihan mode konversi",
+        "options": ["encode", "decode"]
+      }
+    ]
+  },
+  {
+    "name": "Hash Generator",
+    "endpoint": "/api/tools/hash",
+    "filename": "hash",
+    "method": "GET",
+    "params": [
+      {
+        "name": "text",
+        "required": false,
+        "description": "Teks yang ingin di-hash"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "Pilihan algoritma hashing",
+        "options": ["all", "md5", "sha1", "sha256", "sha512"]
+      }
+    ]
+  }
+]

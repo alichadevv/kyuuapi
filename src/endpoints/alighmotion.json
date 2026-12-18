@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Kirim Email Akun",
+    "endpoint": "/api/send-link",
+    "filename": "send-link",
+    "method": "GET",
+    "params": [
+      {
+        "name": "Alamat Email",
+        "required": true,
+        "description": "example@gmal.com"
+      }
+    ]
+  },
+  {
+    "name": "Verifikasi Akun AM",
+    "endpoint": "/api/verify",
+    "filename": "verify",
+    "method": "GET",
+    "params": [
+      {
+        "name": "Alamat Email",
+        "required": true,
+        "description": "example@gmal.com"
+      },
+      {
+        "name": "Link Verifikasi dari Email",
+        "required": true,
+        "description": "Paste link verifikasi di sini...\n\nBisa Berupa:\n- URL Lengkap https://...?oobCode=xxx\n- atau hanya kode oobCode"
+      }
+    ]
+  },
+    {
+    "name": "Generate Email",
+    "endpoint": "/api/generate",
+    "filename": "email",
+    "method": "GET",
+    "params": [
+      {
+        "name": "generate",
+        "required": true
+      }
+    ]
+  }
+]

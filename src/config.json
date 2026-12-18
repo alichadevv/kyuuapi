@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "creator": "Kyuu",
+    "apiName": "KyuuAPI",
+    "description": "REST API gratis, cepat, dan andal untuk pengembangan aplikasi modern. Dilengkapi engine backend Rust, endpoint pencarian sekolah Indonesia, multimedia tools, dan dokumentasi interaktif.",
+    "apiVersion": "v1.2",
+    "visitors": "0",
+    "siteUrl": "https://ais-pre-qk4bvdxpsogfmtf4qbnbsd-28343948057.asia-southeast1.run.app",
+    "favicon": "/favicon.png",
+    "thumbnail": "/thumbnail.mp4",
+    "ogImage": "/og-image.jpg"
+  }
+}
