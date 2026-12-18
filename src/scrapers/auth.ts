@@ -88,7 +88,7 @@ function code(raw: string | null | undefined): string | null {
     return null;
 }
 
-async function link(email: string): Promise<{ ok: boolean; why?: string }> {
+/*async function link(email: string): Promise<{ ok: boolean; why?: string }> {
     try {
         await axios.post(`${idt}/getOobConfirmationCode?key=${key}`, {
             requestType: 6,
@@ -105,6 +105,44 @@ async function link(email: string): Promise<{ ok: boolean; why?: string }> {
         return { ok: true };
     } catch (e: unknown) {
         return { ok: false, why: bad(e) };
+    }
+}
+*/
+
+async function link( email: string ): Promise<{ ok: boolean; why?: string }> {
+    try {
+        const response = await axios.post(
+            `${idt}/getOobConfirmationCode?key=${key}`,
+            {
+                requestType: 6,
+                email,
+                androidInstallApp: true,
+                canHandleCodeInApp: true,
+                continueUrl: 'https://alightcreative.com?ui_sid=0366624874&ui_sd=0',
+                iosBundleId: 'com.alightcreative.motion',
+                androidPackageName: 'com.alightcreative.motion',
+                androidMinimumVersion: '585',
+                clientType: 'CLIENT_TYPE_ANDROID'
+            },
+            {
+                headers: h1,
+                timeout: 15000
+            }
+        );
+
+        console.log('[LINK SUCCESS]', response.status);
+
+        return { ok: true };
+
+    } catch (e: unknown) {
+        const reason = bad(e);
+
+        console.error('[LINK ERROR]', reason);
+
+        return {
+            ok: false,
+            why: reason
+        };
     }
 }
 
