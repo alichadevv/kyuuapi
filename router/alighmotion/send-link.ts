@@ -2,28 +2,57 @@
 import { Request, Response } from 'express';
 import auth from '../../src/scrapers/auth';
 
-function friendlyFirebaseError(errStr: unknown): string {
-    if (!errStr || typeof errStr !== 'string') {
-        return 'Terjadi kesalahan autentikasi.';
+function friendlyFirebaseError(err: unknown): string {
+    const message = err instanceof Error
+        ? err.message
+        : String(err ?? '');
+
+    if (message.includes('INVALID_OOB_CODE')) {
+        return 'Kode magic link tidak valid atau sudah digunakan.';
     }
 
-    if (errStr.includes('INVALID_OOB_CODE')) return 'Kode magic link tidak valid atau sudah digunakan.';
-    if (errStr.includes('EXPIRED_OOB_CODE')) return 'Magic link telah kedaluwarsa.';
-    if (errStr.includes('INVALID_EMAIL')) return 'Format email tidak valid.';
-    if (errStr.includes('EMAIL_NOT_FOUND')) return 'Email tidak ditemukan.';
-    if (errStr.includes('USER_DISABLED')) return 'Akun dinonaktifkan oleh admin.';
-    if (errStr.includes('TOO_MANY_ATTEMPTS_TRY_LATER')) return 'Terlalu banyak percobaan. Coba lagi nanti.';
-    if (errStr.includes('API_KEY_INVALID') || errStr.includes('API key not valid')) return 'FIREBASE_API_KEY tidak valid.';
-    if (errStr.includes('Gagal mengekstrak oobCode')) return 'Format magic link tidak dikenali.';
+    if (message.includes('EXPIRED_OOB_CODE')) {
+        return 'Magic link telah kedaluwarsa.';
+    }
 
-    return errStr.length > 500 ? errStr.slice(0, 500) : errStr;
+    if (message.includes('INVALID_EMAIL')) {
+        return 'Format email tidak valid.';
+    }
+
+    if (message.includes('EMAIL_NOT_FOUND')) {
+        return 'Email tidak ditemukan.';
+    }
+
+    if (message.includes('USER_DISABLED')) {
+        return 'Akun dinonaktifkan oleh admin.';
+    }
+
+    if (message.includes('TOO_MANY_ATTEMPTS_TRY_LATER')) {
+        return 'Terlalu banyak percobaan. Coba lagi nanti.';
+    }
+
+    if (
+        message.includes('API_KEY_INVALID') ||
+        message.includes('API key not valid')
+    ) {
+        return 'FIREBASE_API_KEY tidak valid.';
+    }
+
+    if (message.includes('Gagal mengekstrak oobCode')) {
+        return 'Format magic link tidak dikenali.';
+    }
+
+    return message || 'Terjadi kesalahan autentikasi.';
 }
 
-export default async function sendlinkHandler(req: Request, res: Response) {
+export default async function sendlinkHandler(
+    req: Request,
+    res: Response
+) {
     try {
         const rawEmail = req.body?.email ?? req.query?.email;
 
-        if (typeof rawEmail !== 'string') {
+        if (typeof rawEmail !== 'string' || !rawEmail.trim()) {
             return res.status(400).json({
                 creator: 'Kyuu',
                 success: false,
@@ -43,31 +72,42 @@ export default async function sendlinkHandler(req: Request, res: Response) {
             });
         }
 
-        const r = await auth.link(email);
+        let result;
 
-        if (!r.ok) {
-            return res.status(400).json({
+        try {
+            result = await auth.link(email);
+        } catch (error) {
+            console.error('[AUTH.LINK ERROR]', error);
+
+            return res.status(500).json({
                 creator: 'Kyuu',
                 success: false,
-                message: friendlyFirebaseError(r.why),
-                code: r.why
+                message: friendlyFirebaseError(error)
             });
         }
 
-        return res.json({
+        if (!result || !result.ok) {
+            return res.status(400).json({
+                creator: 'Kyuu',
+                success: false,
+                message: friendlyFirebaseError(result?.why)
+            });
+        }
+
+        return res.status(200).json({
             creator: 'Kyuu',
             success: true,
             email,
-            message: `Link dikirim ke ${email}. Cek inbox / spam.`
+            message: `Link berhasil dikirim ke ${email}. Cek inbox / spam.`
         });
-        
-        } catch (error) {
-          console.error('Send link error:', error);
-        }
+
+    } catch (error) {
+        console.error('[SENDLINK INTERNAL ERROR]', error);
+
         return res.status(500).json({
             creator: 'Kyuu',
             success: false,
-            message: 'Terjadi kesalahan pada server.'
+            message: 'Terjadi kesalahan internal pada server.'
         });
     }
 }
