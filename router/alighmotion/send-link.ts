@@ -1,6 +1,5 @@
-
 import { Request, Response } from 'express';
-import auth from '../../src/scrapers/auth';
+import { link } from '../../src/scrapers/auth';
 
 function friendlyFirebaseError(err: unknown): string {
     const message = err instanceof Error
@@ -75,7 +74,7 @@ export default async function sendlinkHandler(
         let result;
 
         try {
-            result = await auth.link(email);
+            const result = await link(email);
         } catch (error) {
             console.error('[AUTH.LINK ERROR]', error);
 
