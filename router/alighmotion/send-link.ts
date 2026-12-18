@@ -71,26 +71,30 @@ export default async function sendlinkHandler(
             });
         }
 
-        let result;
+        let r;
 
         try {
-            const result = await link(email);
+            const r = await link(email);
         } catch (error) {
             console.error('[AUTH.LINK ERROR]', error);
 
             return res.status(500).json({
                 creator: 'Kyuu',
                 success: false,
-                message: friendlyFirebaseError(error)
+                message: friendlyFirebaseError(r.why)
+                detail: r.why ?? 'Alasan error tidak tersedia.'
             });
         }
 
-        if (!result || !result.ok) {
-            return res.status(400).json({
-                creator: 'Kyuu',
-                success: false,
-                message: friendlyFirebaseError(result?.why)
-            });
+        if (!r.ok) {
+           console.error('[FIREBASE LINK ERROR]', r.why);
+           
+           return res.status(400).json({
+               creator: 'Kyuu',
+               success: false,
+               message: friendlyFirebaseError(r.why),
+               detail: r.why ?? 'Alasan error tidak tersedia.'
+           });
         }
 
         return res.status(200).json({
