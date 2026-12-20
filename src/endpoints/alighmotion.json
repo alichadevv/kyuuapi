@@ -6,7 +6,7 @@
     "method": "GET",
     "params": [
       {
-        "name": "Alamat Email",
+        "name": "email",
         "required": true,
         "description": "example@gmal.com"
       }
@@ -19,12 +19,12 @@
     "method": "GET",
     "params": [
       {
-        "name": "Alamat Email",
+        "name": "email",
         "required": true,
         "description": "example@gmal.com"
       },
       {
-        "name": "Link Verifikasi dari Email",
+        "name": "magicLink",
         "required": true,
         "description": "Paste link verifikasi di sini...\n\nBisa Berupa:\n- URL Lengkap https://...?oobCode=xxx\n- atau hanya kode oobCode"
       }
