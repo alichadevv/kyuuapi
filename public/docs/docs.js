@@ -399,7 +399,7 @@ function buildResponseExamples() {
     return {
         success: JSON.stringify(
             {
-                creator: "Nimzz",
+                creator: "Kyuu",
                 status: true,
                 result: [
                     {
@@ -419,7 +419,7 @@ function buildResponseExamples() {
 
         error: JSON.stringify(
             {
-                creator: "Nimzz",
+                creator: "Kyuu",
                 status: false,
                 message: "Internal server error"
             },
@@ -429,7 +429,7 @@ function buildResponseExamples() {
 
         ratelimit: JSON.stringify(
             {
-                creator: "Nimzz",
+                creator: "Kyuu",
                 status: false,
                 message: "Too many requests. You are temporarily banned"
             },
