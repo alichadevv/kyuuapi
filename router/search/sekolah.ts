@@ -1,6 +1,6 @@
 /*
  * NekoAPI
- * © Nimzz / NekoAPI
+ * © Kyuu / NekoAPI
  * Endpoint: Data Sekolah Seluruh Indonesia
  * Reference: https://github.com/ikhsan-rfl/api-sekolah
  */
@@ -24,7 +24,7 @@ export default async function handler(req: Request, res: Response) {
         // Validasi: jika nama diberikan, harus minimal 3 karakter
         if (nama && typeof nama === 'string' && nama.trim().length > 0 && nama.trim().length < 3) {
             return res.status(400).json({
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: false,
                 message: "Parameter 'nama' minimal harus 3 karakter (contoh: 'madani', 'SMA Negeri 1', 'bina insani')."
             });
@@ -76,7 +76,7 @@ export default async function handler(req: Request, res: Response) {
 
         if (data && data.success) {
             return res.status(200).json({
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: true,
                 message: data.message || 'Berhasil mengambil data sekolah',
                 query: params,
@@ -89,7 +89,7 @@ export default async function handler(req: Request, res: Response) {
         }
 
         return res.status(response.status || 400).json({
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             status: false,
             message: data?.message || 'Data sekolah tidak ditemukan',
             result: []
@@ -97,7 +97,7 @@ export default async function handler(req: Request, res: Response) {
     } catch (error: any) {
         if (error.response) {
             return res.status(error.response.status || 500).json({
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: false,
                 message: error.response.data?.message || 'Gagal menghubungi server data sekolah',
                 error: error.message
@@ -105,7 +105,7 @@ export default async function handler(req: Request, res: Response) {
         }
 
         return res.status(500).json({
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             status: false,
             message: 'Terjadi kesalahan internal saat mengambil data sekolah',
             error: error.message

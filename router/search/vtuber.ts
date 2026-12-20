@@ -1,6 +1,6 @@
 /*
  * NekoAPI
- * © Nimzz / NekoAPI
+ * © Kyuu / NekoAPI
  * Endpoint: VTuberSpace - Indonesian VTuber News & Directory Engine
  * Source: https://vtuberspace.id
  */
@@ -33,7 +33,7 @@ export default async function handler(req: Request, res: Response) {
             const identifier = idOrSlug || q;
             if (!identifier) {
                 return res.status(400).json({
-                    creator: 'Nimzz',
+                    creator: 'Kyuu',
                     status: false,
                     message: "Parameter 'id' atau 'slug' berita wajib disertakan."
                 });
@@ -46,7 +46,7 @@ export default async function handler(req: Request, res: Response) {
         if (action === 'search' || action === 'search-vtuber') {
             if (!q) {
                 return res.status(400).json({
-                    creator: 'Nimzz',
+                    creator: 'Kyuu',
                     status: false,
                     message: "Parameter query 'q' atau nama VTuber wajib diisi."
                 });
@@ -61,7 +61,7 @@ export default async function handler(req: Request, res: Response) {
             const identifier = idOrSlug || q;
             if (!identifier) {
                 return res.status(400).json({
-                    creator: 'Nimzz',
+                    creator: 'Kyuu',
                     status: false,
                     message: "Parameter 'id' atau 'slug' VTuber wajib disertakan."
                 });
@@ -123,7 +123,7 @@ export default async function handler(req: Request, res: Response) {
         return res.json(data);
     } catch (error: any) {
         return res.status(500).json({
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             status: false,
             message: error.message || 'Terjadi kesalahan saat memproses data VTuberSpace'
         });
