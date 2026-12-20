@@ -130,23 +130,5 @@
         "options": ["all", "md5", "sha1", "sha256", "sha512"]
       }
     ]
-  },
-  {
-    "name": "Photooxy Generate",
-    "endpoint": "/api/tools/photooxy",
-    "filename": "photooxy",
-    "method": "GET",
-    "params": [
-      {
-        "name": "url",
-        "required": false,
-        "description": "URL halaman efek photooxy"
-      },
-      {
-        "name": "text",
-        "required": false,
-        "description": "teks yang ingin dimasukan ke efek photooxy"
-      }
-    ]
   }
 ]

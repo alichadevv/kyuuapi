@@ -12,4 +12,17 @@
       }
     ]
   }
+    {
+    "name": "Tiktok Downloader",
+    "endpoint": "/api/download/tiktok",
+    "filename": "tiktok",
+    "method": "GET",
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "masukkan url tiktok"
+      }
+    ]
+  }
 ]
