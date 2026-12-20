@@ -67,7 +67,7 @@ export async function searchSongs(query: string) {
     if (!Array.isArray(items) || items.length === 0) {
         return {
             status: false,
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             message: `Tidak ditemukan lagu dengan kata kunci: "${q}"`,
             results: []
         };
@@ -86,7 +86,7 @@ export async function searchSongs(query: string) {
 
     return {
         status: true,
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         query: q,
         total: results.length,
         results
@@ -116,7 +116,7 @@ export async function getLyricsById(id: string | number) {
 
         return {
             status: true,
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             id: data.id,
             trackName: data.trackName,
             artistName: data.artistName,
@@ -131,7 +131,7 @@ export async function getLyricsById(id: string | number) {
         if (err.response && err.response.status === 404) {
             return {
                 status: false,
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 message: `Lagu dengan ID ${cleanId} tidak ditemukan.`
             };
         }
@@ -169,7 +169,7 @@ export async function getLyrics(query: string, artist = '') {
             if (directData && (directData.plainLyrics || directData.syncedLyrics)) {
                 return {
                     status: true,
-                    creator: 'Nimzz',
+                    creator: 'Kyuu',
                     id: directData.id,
                     trackName: directData.trackName,
                     artistName: directData.artistName,
@@ -202,7 +202,7 @@ export async function getLyrics(query: string, artist = '') {
     if (!Array.isArray(items) || items.length === 0) {
         return {
             status: false,
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             message: `Lirik tidak ditemukan untuk lagu: "${searchQuery}"`
         };
     }
@@ -213,7 +213,7 @@ export async function getLyrics(query: string, artist = '') {
     if (!bestMatch.plainLyrics && !bestMatch.syncedLyrics) {
         return {
             status: false,
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             message: `Tersedia data lagu (${bestMatch.trackName} - ${bestMatch.artistName}), namun lirik belum dipublikasikan atau instrumental.`
         };
     }
@@ -222,7 +222,7 @@ export async function getLyrics(query: string, artist = '') {
 
     return {
         status: true,
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         id: bestMatch.id,
         trackName: bestMatch.trackName,
         artistName: bestMatch.artistName,

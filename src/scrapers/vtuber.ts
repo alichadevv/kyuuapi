@@ -127,7 +127,7 @@ export async function getHome() {
     });
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         stats: vtubersRes.data?.stats || { total: 0, male: 0, female: 0, indie: 0, affiliated: 0 },
         featured_news: featured,
@@ -187,7 +187,7 @@ export async function getNews(options: any = {}) {
     const paginatedData = list.slice(startIndex, startIndex + pageSize);
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         filter: {
             category: options.category || 'all',
@@ -216,7 +216,7 @@ export async function getNewsDetail(idOrSlug: string | number) {
             timeout: 12000
         });
         return {
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             status: true,
             data: cleanNews(res.data?.data)
         };
@@ -236,13 +236,13 @@ export async function getNewsDetail(idOrSlug: string | number) {
                 timeout: 12000
             });
             return {
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: true,
                 data: cleanNews(detailRes.data?.data)
             };
         } catch {
             return {
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: true,
                 data: cleanNews(found)
             };
@@ -278,7 +278,7 @@ export async function getVtubers(options: any = {}) {
     const rawList = Array.isArray(res.data?.data) ? res.data.data : [];
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         data: rawList.map(cleanVtuber),
         meta: res.data?.meta || { page, page_size: pageSize, total: rawList.length, total_page: 1 },
@@ -304,7 +304,7 @@ export async function searchVtuber(query: string, limit = 10) {
     const rawList = Array.isArray(res.data?.data) ? res.data.data : [];
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         query,
         total: rawList.length,
@@ -323,7 +323,7 @@ export async function getVtuberDetail(idOrSlug: string | number) {
             timeout: 12000
         });
         return {
-            creator: 'Nimzz',
+            creator: 'Kyuu',
             status: true,
             data: cleanVtuber(res.data?.data)
         };
@@ -340,13 +340,13 @@ export async function getVtuberDetail(idOrSlug: string | number) {
                 timeout: 12000
             });
             return {
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: true,
                 data: cleanVtuber(detailRes.data?.data)
             };
         } catch {
             return {
-                creator: 'Nimzz',
+                creator: 'Kyuu',
                 status: true,
                 data: found
             };
@@ -393,7 +393,7 @@ export async function getDebuts(year: string | number, month: string | number, o
     });
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         year: Number(year),
         month: Number(month),
@@ -430,7 +430,7 @@ export async function getAgencies(options: any = {}) {
     }));
 
     return {
-        creator: 'Nimzz',
+        creator: 'Kyuu',
         status: true,
         data: cleaned,
         meta: res.data?.meta || { page, page_size: pageSize, total: cleaned.length, total_page: 1 }
