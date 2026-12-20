@@ -28,5 +28,12 @@
         "description": "Filter berdasarkan nama tokoh / karakter anime"
       }
     ]
+  },
+  {
+    "name": "Random Cosplay",
+    "endpoint": "/api/random/cosplay",
+    "filename": "cosplay",
+    "method": "GET",
+    "params": []
   }
 ]

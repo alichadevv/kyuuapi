@@ -6,7 +6,7 @@
     "method": "GET",
     "params": [
       {
-        "name": "email",
+        "name": "Alamat Email",
         "required": true,
         "description": "example@gmal.com"
       }
@@ -19,12 +19,12 @@
     "method": "GET",
     "params": [
       {
-        "name": "email",
+        "name": "Alamat Email",
         "required": true,
         "description": "example@gmal.com"
       },
       {
-        "name": "magicLink",
+        "name": "Link Verifikasi dari Email",
         "required": true,
         "description": "Paste link verifikasi di sini...\n\nBisa Berupa:\n- URL Lengkap https://...?oobCode=xxx\n- atau hanya kode oobCode"
       }
@@ -35,11 +35,6 @@
     "endpoint": "/api/generate",
     "filename": "email",
     "method": "GET",
-    "params": [
-      {
-        "name": "generate",
-        "required": true
-      }
-    ]
+    "params": []
   }
 ]
