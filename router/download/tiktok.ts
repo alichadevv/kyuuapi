@@ -62,7 +62,7 @@ export default async function tiktokHandler(req: Request, res: Response) {
             })
     const url = (req.query.url || req.body?.url) as string;
     
-    if (!url || !apikey) {
+    if (!url) {
         return res.status(400).json({
             status: false,
             message: 'Query parameter "url" is required'
