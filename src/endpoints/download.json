@@ -11,8 +11,8 @@
         "description": "Facebook URL"
       }
     ]
-  }
-    {
+  },
+  {
     "name": "Tiktok Downloader",
     "endpoint": "/api/download/tiktok",
     "filename": "tiktok",
