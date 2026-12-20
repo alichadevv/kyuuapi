@@ -66,7 +66,7 @@ fn main() {
     }
 
     let start = Instant::now();
-    let text = "NekoAPI Rust Backend Fast Compute Engine";
+    let text = "KyuuAPI Rust Backend Fast Compute Engine";
     let hash_val = fnv1a64(text.as_bytes());
     let crc_val = crc32(text.as_bytes());
     let fib_45 = fibonacci(45);

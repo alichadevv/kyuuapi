@@ -29,9 +29,9 @@ export default async function base64Handler(req: Request, res: Response) {
         return res.status(200).json({
             status: true,
             result: {
-                input: 'NekoAPI',
+                input: 'KyuuAPI',
                 mode: 'encode',
-                output: Buffer.from('NekoAPI').toString('base64'),
+                output: Buffer.from('KyuuAPI').toString('base64'),
                 timestamp: new Date().toISOString()
             }
         });

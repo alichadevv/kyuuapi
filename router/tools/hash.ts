@@ -3,7 +3,7 @@ import crypto from 'crypto';
 
 export default async function hashHandler(req: Request, res: Response) {
     try {
-        const text = String(req.query.text || req.body?.text || 'nekoapi').trim();
+        const text = String(req.query.text || req.body?.text || 'kyuuapi').trim();
         const type = String(req.query.type || req.body?.type || 'all').toLowerCase().trim();
 
         const hashes: Record<string, string> = {
@@ -28,9 +28,9 @@ export default async function hashHandler(req: Request, res: Response) {
         return res.status(200).json({
             status: true,
             result: {
-                input: 'nekoapi',
+                input: 'kyuuapi',
                 hashes: {
-                    sha256: crypto.createHash('sha256').update('nekoapi').digest('hex')
+                    sha256: crypto.createHash('sha256').update('kyuuapi').digest('hex')
                 },
                 timestamp: new Date().toISOString()
             }
